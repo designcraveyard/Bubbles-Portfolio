@@ -107,7 +107,39 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.resume-switch {
+  display: inline-flex;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  background: white;
+}
+.resume-switch a {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: all 0.2s;
+}
+.resume-switch a.active {
+  background: var(--accent);
+  color: #fff;
+}
+.resume-switch a:not(.active):hover { color: var(--ink); }
 
 .back-link {
   font-size: 13px;
@@ -153,17 +185,24 @@ iframe {
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#works">Work</a></li>
       <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="resume.html" style="color: var(--accent);">Resume</a></li>
+      <li><a href="resume.html" style="color: var(--accent);">UX Resume</a></li>
+      <li><a href="teaching_resume.html">Teaching Resume</a></li>
     </ul>
   </div>
 </nav>
 
 <div class="resume-wrapper">
   <div class="resume-toolbar">
-    <a href="index.html" class="back-link">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Back to Portfolio
-    </a>
+    <div class="toolbar-left">
+      <a href="index.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to Portfolio
+      </a>
+      <div class="resume-switch">
+        <a href="resume.html" class="active">UX</a>
+        <a href="teaching_resume.html">Teaching</a>
+      </div>
+    </div>
     <button class="btn-download" onclick="downloadResume()">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2V11M8 11L4.5 7.5M8 11L11.5 7.5M3 14H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Download PDF
